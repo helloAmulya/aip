@@ -7,8 +7,6 @@ __pycache__/
 *.so
 
 
-*.e
-
 # Distribution / packaging
 .Python
 build/
@@ -236,6 +234,9 @@ __marimo__/
 sandbox/
 
 capstone/
+# Local / project data
+# Local / project data
+sandbox/
+capstone/
 pandas-kaggle/**/*.csv
-
-pandas-kaggle/**/*.csv
+sql-practice/*.db
