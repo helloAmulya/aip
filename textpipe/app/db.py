@@ -16,14 +16,20 @@ conn.execute("INSERT INTO notes VALUES (1, 'hello') , (2, 'namaste'), (3,'test')
 
 
 def top(conn, sql, n, params=()):
-    cursor = conn.execute(sql, params)
-    return cursor.fetchmany(n)
+    if n <= 0:
+        raise ValueError("n must be 1 or more")
+    try:
+        cursor = conn.execute(sql, params)
+        return cursor.fetchmany(n)
+    except sqlite3.Error as error:
+        print("query failed:", error)
+        raise
+    finally:
+        print("this means the code is done")
 
 
-# print(top(conn, "SELECT * FROM notes", 2))
-# print(top(conn, "SELECT * FROM notes", 10))
-
-print(top(conn, "SELECT * FROM notes WHERE id = ?", 10, (3,)))
-
-
-conn.close()
+try:
+    print(top(conn, "SELECT * FROM notes WHERE id = ?", 10, (3,)))
+finally:
+    conn.close()
+    print("connection closed")
