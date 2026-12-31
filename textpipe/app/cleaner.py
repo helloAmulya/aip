@@ -37,11 +37,33 @@ print(counts)
 
 
 def clean_text(text):
+    if not isinstance(text, str):
+        raise TypeError("enter a string")
+
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"!{2,}", "!", text)
     text = re.sub(r"\.{2,}", ".", text)
     text = re.sub(r"\?{2,}", "?", text)
-    return text
+    return text.strip()
 
 
 print(clean_text("temp   is  101.2...   ok!!! really???   yes"))
+
+
+# test exp
+
+
+# def dms(txt):
+#     arr = {None, 123}
+#     if isinstance(txt, str):
+#         txt = re.sub("\s+", "", txt)
+#         return txt
+#     else:
+#         raise TypeError("enter a string")
+
+
+# print(repr(dms(None)))
+
+
+if __name__ == "__main__":
+    print(clean_text("temp   is  101.2...   ok!!! really???   yes"))
